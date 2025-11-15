@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Post - Motor Blog{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-body">
+      <h1 class="h5 mb-3">Create a new post</h1>
+      <form method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input id="title" name="title" class="form-control" value="{{ title|default('') }}">
+        </div>
+        <div class="mb-3">
+          <label for="body" class="form-label">Body</label>
+          <textarea id="body" name="body" rows="8" class="form-control">{{ body|default('') }}</textarea>
+        </div>
+        <div class="mb-3">
+          <label for="image" class="form-label">Image (optional)</label>
+          <input id="image" name="image" type="file" class="form-control">
+        </div>
+        <div>
+          <button class="btn btn-primary" type="submit">Publish</button>
+          <a class="btn btn-link" href="{{ url_for('index') }}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

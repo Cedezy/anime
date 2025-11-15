@@ -1,0 +1,65 @@
+/* Basic styles for Anime Blog */
+
+:root {
+  /* primary theme (anime blog purple) */
+  --anime-purple: #9c27b0; /* main purple */
+  --anime-purple-dark: #6a1b9a; /* darker */
+  --anime-accent: #f3e5f5; /* soft accent */
+  /* override Bootstrap primary color */
+  --bs-primary: var(--anime-purple);
+  --bs-primary-rgb: 156,39,176;
+}
+
+body {
+  padding-bottom: 40px;
+  background: linear-gradient(180deg, #fff 0%, #fffaf9 100%);
+  color: #222;
+}
+
+.navbar.bg-primary {
+  background-color: var(--anime-purple) !important;
+}
+
+.navbar-brand { font-weight:700; letter-spacing:0.4px; }
+
+.btn-primary {
+  background-color: var(--anime-purple);
+  border-color: var(--anime-purple);
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--anime-purple-dark);
+  border-color: var(--anime-purple-dark);
+}
+
+.card { border-radius: .5rem; }
+.card-title { word-break: break-word; }
+.footer { position: relative; bottom: 0; width: 100%; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(90deg, rgba(156,39,176,0.06), rgba(255,255,255,0));
+  border: 1px solid rgba(156,39,176,0.08);
+  padding: 1.25rem;
+  border-radius: .5rem;
+  margin-top: .75rem;
+}
+.hero h2 { color: var(--anime-purple); font-weight:700; }
+.hero p.lead { color: #444; }
+.hero .hero-img { max-height:120px; opacity:0.95; }
+
+/* small responsive tweak */
+@media (max-width: 576px) {
+  .card-body { padding: 1rem; }
+  .hero .hero-img { display:none; }
+}
+
+/* Dark mode */
+.dark-mode {
+  background: #0b1220;
+  color: #e6eef8;
+}
+.dark-mode .card { background: #0f1724; color: #e6eef8; }
+.dark-mode .navbar { background: var(--anime-purple-dark) !important; }
+.dark-mode .btn-link { color: #f3e5f5; }
+.dark-mode .text-muted { color: #9fb4d8 !important; }
+

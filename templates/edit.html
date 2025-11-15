@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Post - Motor Blog{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-body">
+      <h1 class="h5 mb-3">Edit post</h1>
+      <form method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input id="title" name="title" class="form-control" value="{{ post['title'] }}">
+        </div>
+        <div class="mb-3">
+          <label for="body" class="form-label">Body</label>
+          <textarea id="body" name="body" rows="8" class="form-control">{{ post['body'] }}</textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Current image</label>
+          {% if post['image'] %}
+            <div><img src="{{ url_for('static', filename='uploads/' ~ post['image']) }}" class="img-fluid mb-2" style="max-height:160px;"></div>
+          {% else %}
+            <div class="text-muted">No image</div>
+          {% endif %}
+        </div>
+        <div class="mb-3">
+          <label for="image" class="form-label">Replace image (optional)</label>
+          <input id="image" name="image" type="file" class="form-control">
+        </div>
+        <div>
+          <button class="btn btn-primary" type="submit">Save</button>
+          <a class="btn btn-link" href="{{ url_for('post', post_id=post['id']) }}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
